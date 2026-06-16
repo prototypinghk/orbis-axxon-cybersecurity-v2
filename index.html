@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ORBIS × Axxon Bulgaria — Next-Gen Cyber Defense presentation"
+    />
+    <title>ORBIS × Axxon Bulgaria — Cybersecurity Solutions</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/variables.css" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/components.css" />
+    <link rel="stylesheet" href="css/slides.css" />
+  </head>
+  <body>
+    <div class="frame-border frame-border--top" aria-hidden="true"></div>
+    <div class="frame-border frame-border--bottom" aria-hidden="true"></div>
+
+    <div id="orbis-logo" class="orbis-logo orbis-logo--fixed">
+      <img src="assets/orbis-logo.png" alt="ORBIS Digital Services" />
+    </div>
+
+    <nav class="lang-toggle" aria-label="Language selection">
+      <button type="button" id="lang-bg" class="lang-toggle__btn" aria-pressed="false" aria-label="Bulgarian">
+        BG
+      </button>
+      <span class="lang-toggle__divider" aria-hidden="true"></span>
+      <button type="button" id="lang-en" class="lang-toggle__btn active" aria-pressed="true" aria-label="English">
+        EN
+      </button>
+    </nav>
+
+    <main id="deck" aria-live="polite"></main>
+
+    <nav class="nav-controls" aria-label="Slide navigation">
+      <button type="button" id="nav-prev" class="nav-btn" aria-label="Previous slide">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <span id="nav-counter" class="nav-counter">1 / 7</span>
+      <div id="nav-dots" class="nav-dots" role="tablist" aria-label="Slide indicators"></div>
+      <button type="button" id="nav-next" class="nav-btn" aria-label="Next slide">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </nav>
+
+    <script src="js/data/slides.js"></script>
+    <script src="js/modules/render-utils.js"></script>
+    <script src="js/modules/lang.js"></script>
+    <script src="js/modules/navigation.js"></script>
+    <script src="js/modules/render.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+:root {
+  /* Brand palette */
+  --accent-cyan: #03c9e3;
+  --accent-cyan-rgb: 3, 201, 227;
+  --accent-deep: #0192af;
+  --accent-deep-rgb: 1, 146, 175;
+
+  /* Backgrounds */
+  --bg-primary: #05070b;
+  --bg-secondary: #0b0f19;
+  --bg-elevated: #0d1220;
+  --bg-glass: rgba(5, 7, 11, 0.82);
+  --bg-card: rgba(11, 15, 25, 0.88);
+
+  /* Text */
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Semantic */
+  --danger: #f87171;
+  --danger-glow: rgba(248, 113, 113, 0.25);
+  --success-glow: rgba(3, 201, 227, 0.35);
+
+  /* Typography */
+  --font-sans: "Montserrat", system-ui, -apple-system, sans-serif;
+
+  /* Spacing */
+  --slide-padding: clamp(1.75rem, 4vw, 3.5rem);
+  --header-height: 64px;
+
+  /* Effects */
+  --glass-blur: 24px;
+  --border-glow: 0 0 24px rgba(var(--accent-cyan-rgb), 0.2);
+  --shadow-glow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  --gradient-border: linear-gradient(135deg, rgba(var(--accent-cyan-rgb), 0.55), rgba(var(--accent-deep-rgb), 0.25), rgba(var(--accent-cyan-rgb), 0.15));
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-base: 300ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 600ms cubic-bezier(0.4, 0, 0.2, 1);
+}
