@@ -1,15 +1,31 @@
 {
   "name": "orbis-axxon-cybersecurity-presentation",
-  "version": "1.0.0",
+  "version": "0.1.0",
   "private": true,
-  "description": "ORBIS × Axxon Bulgaria",
   "scripts": {
-    "start": "node server.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start -H 0.0.0.0",
+    "lint": "next lint"
   },
   "engines": {
     "node": ">=18"
   },
   "dependencies": {
-    "express": "^4.21.2"
+    "framer-motion": "^12.23.12",
+    "gsap": "^3.13.0",
+    "next": "^15.5.3",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.1.13",
+    "@types/node": "^24.3.1",
+    "@types/react": "^19.1.12",
+    "@types/react-dom": "^19.1.9",
+    "eslint": "^9.35.0",
+    "eslint-config-next": "^15.5.3",
+    "tailwindcss": "^4.1.13",
+    "typescript": "^5.9.2"
   }
 }

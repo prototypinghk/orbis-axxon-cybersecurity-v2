@@ -1,0 +1,258 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  ORBIS DIGITAL SERVICES — DESIGN SYSTEM                            */
+/*  Brand: cyan glow · glassmorphism · depth · editorial typography   */
+/* ------------------------------------------------------------------ */
+
+@theme inline {
+  /* Brand */
+  --color-cyan: #03c9e3;
+  --color-cyan-deep: #0192af;
+
+  /* Backgrounds */
+  --color-bg-900: #07131b;
+  --color-bg-950: #081018;
+  --color-bg-800: #0b1620;
+  --color-surface: #0f1c27;
+
+  /* Ink */
+  --color-ink: #eaf6fb;
+  --color-ink-soft: #a9c2cf;
+  --color-ink-dim: #5f7686;
+
+  /* Fonts */
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Easing */
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+:root {
+  --cyan: #03c9e3;
+  --cyan-deep: #0192af;
+  --glow: rgba(3, 201, 227, 0.15);
+  --accent: rgba(3, 201, 227, 0.3);
+
+  --bg-900: #07131b;
+  --bg-950: #081018;
+  --bg-800: #0b1620;
+  --surface: #0f1c27;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-950);
+  color: var(--color-ink, #eaf6fb);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-sans);
+  overflow: hidden; /* deck owns the scroll */
+}
+
+::selection {
+  background: rgba(3, 201, 227, 0.28);
+  color: #fff;
+}
+
+/* Thin, premium scrollbar (deck container) */
+.deck::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.deck {
+  scrollbar-width: none;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Snap-scroll deck                                                  */
+/* ------------------------------------------------------------------ */
+.deck {
+  height: 100dvh;
+  width: 100vw;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
+
+.slide {
+  position: relative;
+  height: 100dvh;
+  width: 100vw;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Glass + glow primitives                                           */
+/* ------------------------------------------------------------------ */
+.glass {
+  background: rgba(15, 28, 39, 0.45);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border: 1px solid rgba(3, 201, 227, 0.16);
+}
+
+.glass-strong {
+  background: rgba(8, 16, 24, 0.7);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(3, 201, 227, 0.22);
+}
+
+.glow-ring {
+  box-shadow:
+    0 0 0 1px rgba(3, 201, 227, 0.18),
+    0 0 30px rgba(3, 201, 227, 0.12),
+    inset 0 0 24px rgba(3, 201, 227, 0.05);
+}
+
+.text-glow {
+  text-shadow: 0 0 28px rgba(3, 201, 227, 0.35);
+}
+
+.cyan-gradient-text {
+  display: inline-block;
+  padding-bottom: 0.14em;
+  line-height: 1.22;
+  background: linear-gradient(120deg, #eaf6fb 0%, #7fe3f2 45%, #03c9e3 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Radial vignette + ambient depth used by slide backgrounds */
+.ambient-bg {
+  background:
+    radial-gradient(
+      120% 80% at 50% -10%,
+      rgba(3, 201, 227, 0.12) 0%,
+      rgba(3, 201, 227, 0) 55%
+    ),
+    radial-gradient(
+      90% 70% at 100% 110%,
+      rgba(1, 146, 175, 0.1) 0%,
+      rgba(1, 146, 175, 0) 60%
+    ),
+    linear-gradient(180deg, #081018 0%, #07131b 45%, #0b1620 100%);
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Typography helpers                                                */
+/* ------------------------------------------------------------------ */
+.display {
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.22;
+  overflow: visible;
+}
+
+.eyebrow {
+  font-weight: 600;
+  letter-spacing: 0.34em;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  color: var(--color-ink-dim, #5f7686);
+}
+
+/* Text-mask reveal (clip-based) */
+.mask-line {
+  display: block;
+  overflow: hidden;
+  line-height: 1.22;
+  padding-top: 0.2em;
+  padding-bottom: 0.42em;
+  margin-top: -0.1em;
+  margin-bottom: -0.16em;
+}
+
+.mask-line-inner {
+  display: block;
+  line-height: inherit;
+  padding-bottom: 0.12em;
+}
+
+/* Tighter gaps for multi-line hero headlines (title screen) */
+.mask-lines-compact .mask-line {
+  line-height: 1.14;
+  padding-top: 0.06em;
+  padding-bottom: 0.3em;
+  margin-top: -0.04em;
+  margin-bottom: -0.24em;
+}
+
+.mask-lines-compact .mask-line-inner {
+  padding-bottom: 0.1em;
+}
+
+.mask-lines-compact .cyan-gradient-text {
+  line-height: 1.14;
+  padding-bottom: 0.1em;
+}
+
+/* Slow pulsing keyframes used across the deck */
+@keyframes orbis-pulse {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes orbis-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes dash-flow {
+  to {
+    stroke-dashoffset: -1000;
+  }
+}
+
+.animate-float {
+  animation: orbis-float 9s var(--ease-cinematic) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
